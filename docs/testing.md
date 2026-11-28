@@ -18,3 +18,15 @@ The unit tests cover six-step progression, rejection of invalid answers and corr
 ## Next checks on a network-enabled local workstation
 
 Install dependencies, generate and review a lockfile, check dependency advisories, run lint/build, start the server, then exercise the complete six-step UI flow, invalid answers, reset, confirmation, API errors and optional advice. Verify no outbound requests in default mode. Test browser accessibility and responsive layout. Record actual commands, versions and outcomes.
+
+## 2026-11-28 | Local macOS validation (supersedes earlier blocked checks)
+
+Environment: Apple Silicon macOS workstation, Node.js 24.21.0, npm 11.19.0, Git 2.54.0, OpenJDK 27. Results supplied by the project owner from local terminal logs. The tested source baseline was `6948d55c86db64f73a55e6174407df7a5c38ac71` plus the exact dependency manifests included in this update.
+
+- `npm ci --no-fund`: PASS.
+- `npm test`: 12 passed, 0 failed, 0 skipped.
+- `npm run lint`: PASS (TypeScript no-emit check).
+- `npm run build`: PASS.
+- Vite 6.4.6 and bundled Express server built. npm reported zero known vulnerabilities during clean installation.
+
+Installation-script coverage warnings remain; no blanket approval was applied. A zero-finding npm audit is a point-in-time dependency check, not a comprehensive security assessment. Browser interaction, runtime HTTP integration, external services and production deployment remain unverified. Linux/Windows clean-install reproducibility has not been demonstrated by this macOS run.

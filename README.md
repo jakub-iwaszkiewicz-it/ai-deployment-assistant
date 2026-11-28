@@ -16,10 +16,10 @@ AI-assisted lead qualification prototype, originally exported from Google AI Stu
 
 ## Local setup
 
-Prerequisite: Node.js 22 (tested logic with v22.16.0) and npm. Dependency installation requires network access. There is no lockfile in the original export; pinning and verifying dependencies remains a release task.
+Prerequisite: Node.js 22 (tested logic with v22.16.0) and npm. Dependency installation requires network access. A committed lockfile is verified on macOS with Node.js 24.21.0 and npm 11.19.0.
 
 ```sh
-npm install
+npm ci
 npm test
 npm run dev
 ```
@@ -40,7 +40,7 @@ The server binds to localhost. Do not expose it as a public service without a de
 
 ## Validation status
 
-12/12 dependency-free qualification tests passed on Node v22.16.0. Four TS/TSX source files parsed without syntax diagnostics. Package installation was blocked by npm registry DNS access in the review environment; type checking, production build, HTTP and browser integration tests and live Gemini calls remain unverified. See [testing evidence](docs/testing.md).
+12/12 qualification tests, clean installation, full type checking and production build passed on macOS (Node.js 24.21.0). npm reported zero known vulnerabilities during installation. HTTP/browser integration and live Gemini calls remain unverified. See [testing evidence](docs/testing.md).
 
 ## Documentation
 
